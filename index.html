@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hussain Aldanbara – AI Video & 3D Design</title>
+<meta name="description" content="Portfolio of AI videos and 3D design work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eceef3;
+    --ink: #15171f;
+    --muted: #5b6070;
+    --line: #c9cdd8;
+    --signal: #3b4cff;
+    --tile: #dfe2ea;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 48px; }
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0 0 20px;
+  }
+  header p { max-width: 52ch; color: var(--muted); font-size: 1.1rem; margin: 0; }
+  .contact { margin-top: 24px; font-weight: 600; }
+  .contact a { color: var(--signal); text-underline-offset: 4px; }
+
+  .tile:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+  .panel { padding: 48px 0 40px; border-top: 1px solid var(--line); }
+  .panel h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; font-weight: 800; margin: 0 0 8px; }
+  .intro { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+  .grid { display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); justify-content: start; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; } .item h3 { font-size: .95rem; } .item p { font-size: .85rem; } }
+
+  .item h3 { font-size: 1.05rem; font-weight: 600; margin: 12px 0 2px; }
+  .item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .frame { position: relative; aspect-ratio: 9 / 16; background: var(--tile); border-radius: 6px; overflow: hidden; }
+  .frame iframe, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .tile { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--ink); display: grid; place-items: center;
+    transition: background .15s, transform .15s;
+  }
+  .tile:hover .play { background: var(--signal); transform: translate(-50%, -50%) scale(1.08); }
+  .play::before {
+    content: ""; margin-left: 4px;
+    border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+  }
+  .card { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px;
+    color: #fff; font-weight: 600; font-size: 1.05rem; text-align: center; padding: 12px; }
+  .card.facebook { background: #1877f2; }
+  .card.linkedin { background: #0a66c2; }
+  .item .src { display: inline-block; margin-top: 4px; font-size: .85rem; color: var(--signal); text-underline-offset: 3px; }
+  .empty {
+    display: grid; place-items: center; text-align: center; padding: 16px;
+    color: var(--muted); font-size: 0.95rem; height: 100%;
+    border: 2px dashed var(--line); border-radius: 6px;
+  }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--muted); font-size: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Your Name</h1>
+    <p>AI video creator and 3D designer. Selected work in two categories below.</p>
+    <p class="contact">Contact: <a href="mailto:you@example.com">you@example.com</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="ai">
+    <h2>AI videos</h2>
+    <p class="intro">Short vertical clips generated and edited with AI tools.</p>
+    <div class="grid" data-category="ai"></div>
+  </section>
+
+  <section class="panel" id="3d">
+    <h2>3D work</h2>
+    <p class="intro">Modeling, animation and renders.</p>
+    <div class="grid" data-category="3d"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Your Name</div>
+</footer>
+
+<script>
+  /* ============ EDIT HERE ============
+     Paste a link in each "url". Supported: YouTube (watch, youtu.be, shorts),
+     Facebook (video / reel links) and LinkedIn (post links or embed links).
+     Optional: add  thumb: "https://..."  to show your own preview image.
+     Add or remove lines freely. */
+  const VIDEOS = {
+    ai: [
+      { title: "Video title 1", note: "Tools used, short description", url: "https://www.facebook.com/reel/1000065202505501" },
+      { title: "Video title 2", note: "Tools used, short description", url: "https://www.youtube.com/shorts/pCbcueNyowU?feature=share" },
+      { title: "Video title 3", note: "Tools used, short description", url: "https://www.youtube.com/shorts/TLMS_UT3r6A?feature=share" },
+      { title: "Video title 4", note: "Tools used, short description", url: "https://www.youtube.com/shorts/5xdRpilhAMY?feature=share" },
+      { title: "Video title 5", note: "Tools used, short description", url: "https://www.youtube.com/shorts/X_tCgEcFEKo?feature=share" },
+      { title: "Video title 6", note: "Tools used, short description", url: "https://www.youtube.com/shorts/_GdVw-iOdrY?feature=share" },
+      { title: "Video title 7", note: "Tools used, short description", url: "https://www.youtube.com/shorts/50Nq9uEiK0k?feature=share" },
+      { title: "Video title 8", note: "Tools used, short description", url: "https://www.youtube.com/shorts/jJXbAF_ZNP8?feature=share" },
+      { title: "Video title 9", note: "Tools used, short description", url: "https://www.youtube.com/shorts/JfcYxeldi-8?feature=share" },
+      { title: "Video title 10", note: "Tools used, short description", url: "https://www.youtube.com/shorts/5qdLvekQSs4?feature=share" }
+    ],
+    "3d": [
+      { title: "3D project 1", note: "Software used, short description", url: "https://youtu.be/GW86-jRRf4c" },
+      { title: "3D project 2", note: "Software used, short description", url: "https://www.linkedin.com/in/hussainaldanbra/?lipi=urn%3Ali%3Apage%3Ad_flagship3_detail_base%3B4sT9yCfIS%2B%2B0fiR8YVKK2g%3D%3D" }
+    ]
+  };
+  /* =================================== */
+
+  function parse(raw) {
+    const url = String(raw).trim();
+    if (!/^https?:\/\//i.test(url)) return null;
+    let m = url.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+    if (m && /youtu/i.test(url)) {
+      return { kind: "youtube", label: "YouTube",
+        embed: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0",
+        thumb: "https://img.youtube.com/vi/" + m[1] + "/hqdefault.jpg" };
+    }
+    if (/facebook\.com|fb\.watch/i.test(url)) {
+      return { kind: "facebook", label: "Facebook", link: url,
+        embed: "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(url) + "&show_text=false&autoplay=true" };
+    }
+    if (/linkedin\.com/i.test(url)) {
+      let embed = null;
+      if (/linkedin\.com\/embed\//i.test(url)) embed = url;
+      else {
+        m = url.match(/urn:li:(share|ugcPost|activity):(\d+)/) || url.match(/(activity)[-:](\d{15,})/);
+        if (m) embed = "https://www.linkedin.com/embed/feed/update/urn:li:" + m[1] + ":" + m[2];
+      }
+      return { kind: "linkedin", label: "LinkedIn", link: url, embed: embed };
+    }
+    return null;
+  }
+
+  function render(category, list) {
+    const grid = document.querySelector('[data-category="' + category + '"]');
+    list.forEach(function (v) {
+      const info = parse(v.url);
+      const item = document.createElement("article");
+      item.className = "item";
+      const frame = document.createElement("div");
+      frame.className = "frame";
+
+      if (info && info.embed) {
+        const thumb = v.thumb || info.thumb;
+        if (thumb) {
+          const img = document.createElement("img");
+          img.src = thumb; img.alt = ""; img.loading = "lazy";
+          frame.appendChild(img);
+        } else {
+          const card = document.createElement("div");
+          card.className = "card " + info.kind;
+          card.textContent = info.label;
+          frame.appendChild(card);
+        }
+        const btn = document.createElement("button");
+        btn.className = "tile";
+        btn.setAttribute("aria-label", "Play " + v.title);
+        btn.innerHTML = '<span class="play"></span>';
+        btn.addEventListener("click", function () {
+          const f = document.createElement("iframe");
+          f.src = info.embed;
+          f.title = v.title;
+          f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          f.allowFullscreen = true;
+          frame.innerHTML = "";
+          frame.appendChild(f);
+        });
+        frame.appendChild(btn);
+      } else {
+        frame.innerHTML = '<div class="empty">Add a YouTube, Facebook or LinkedIn link in the VIDEOS list</div>';
+      }
+
+      const h = document.createElement("h3");
+      h.textContent = v.title;
+      const p = document.createElement("p");
+      p.textContent = v.note || "";
+      item.append(frame, h, p);
+      if (info && info.link) {
+        const a = document.createElement("a");
+        a.className = "src"; a.href = info.link; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Open on " + info.label;
+        item.appendChild(a);
+      }
+      grid.appendChild(item);
+    });
+  }
+
+  Object.keys(VIDEOS).forEach(function (k) { render(k, VIDEOS[k]); });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
